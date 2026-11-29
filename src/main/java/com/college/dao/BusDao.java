@@ -100,5 +100,48 @@ public class BusDao {
 	   
 	    return listBus;      
 	}
+   public List<Bus> getAllBusIdsForThisStudent(String route_id) {
+	    List<Bus> listBus = new ArrayList<>();
+	    
+	    String url2 = "jdbc:oracle:thin:@localhost:1521/XEPDB1";
+		String u_name2 = "my_proj_test";
+		String pass2 = "my_proj_test";
+		
+		String sql = "SELECT bus_id, bus_number FROM bus WHERE route_id = ? ORDER BY bus_number";
+		
+		
+		try {
+			Class.forName("oracle.jdbc.OracleDriver");
+			
+			Connection con = DriverManager.getConnection(url2, u_name2, pass2);
+			
+			PreparedStatement se = con.prepareStatement(sql);
+			se.setString(1, route_id);
+
+			ResultSet rs = se.executeQuery();
+			
+			
+			
+			while(rs.next()) {
+				Bus bus = new Bus();
+				bus.setBus_id(rs.getString("bus_id"));
+				bus.setBus_number(rs.getString("bus_number"));
+				listBus.add(bus);
+				
+			}
+			
+			se.close();
+			con.close();
+		}catch(ClassNotFoundException e) {
+			e.printStackTrace();
+		}catch(SQLException e) {
+			e.printStackTrace();
+		}
+		
+		
+
+	   
+	    return listBus;      
+	}
 
 }

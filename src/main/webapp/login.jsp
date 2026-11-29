@@ -51,5 +51,20 @@
     <script>alert("<%= err %>");</script>
 <% } %>
 
+<%
+    String loginErr = (String) session.getAttribute("loginError");
+    session.removeAttribute("loginError");
+%>
+
+<% if (loginErr != null) { %>
+<div class="overlay">
+    <div class="error-box">
+        <div class="icon">⚠️</div>
+        <p><%= loginErr %></p>
+        <a href="login.jsp">Try again</a>
+    </div>
+</div>
+<% } %>
+
 </body>
 </html>

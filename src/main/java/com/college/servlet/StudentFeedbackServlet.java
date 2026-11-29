@@ -41,9 +41,18 @@ public class StudentFeedbackServlet extends HttpServlet {
 			return;
 			
 		}
+		else {
+			fail(request, response, "Toady you already give one feedback with anothe bus number you can give another feedbck tommorow");
+			return;
+		}
 
         
     }
+	private void fail(HttpServletRequest request, HttpServletResponse response, String msg)
+	        throws IOException {
+	    request.getSession().setAttribute("StudentFeedbackError", msg);
+	    response.sendRedirect("student.jsp");
+	}
 
 
 }

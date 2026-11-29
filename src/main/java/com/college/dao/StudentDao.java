@@ -6,7 +6,10 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
 
+import com.college.model.Bus;
 import com.college.model.Student;
 
 public class StudentDao {
@@ -50,7 +53,7 @@ public class StudentDao {
 		String u_name2 = "my_proj_test";
 		String pass2 = "my_proj_test";
 		
-		String sql = "SELECT student_id, student_name FROM student "
+		String sql = "SELECT student_id, student_name, route_id FROM student "
 		           + "WHERE student_gmail = ? AND student_password = ?";
 		
 		
@@ -68,7 +71,7 @@ public class StudentDao {
 			if(rs.next()) {
 				student.setStudent_name(rs.getString("student_name"));   
 				student.setStudent_id(rs.getString("student_id")); 
-				
+				student.setRoute_id(rs.getString("route_id"));
 				return student;
 			}
 			
@@ -82,5 +85,8 @@ public class StudentDao {
 		
 		return null;
 	}
+	
+	 
+
 
 }

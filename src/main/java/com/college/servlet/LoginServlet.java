@@ -24,6 +24,12 @@ public class LoginServlet extends HttpServlet {
 		String pass = request.getParameter("password");
 		String type = request.getParameter("type");
 		
+		 if (email == null || pass == null || type == null
+		            || email.isBlank() || pass.isBlank()) {
+		        fail(request, response, "Please fill in all fields.");
+		        return;
+		  }
+		
 		HttpSession session = request.getSession();
 		
 		switch(type) {
@@ -38,7 +44,7 @@ public class LoginServlet extends HttpServlet {
 				return;
 			}
 			else {
-				response.sendRedirect("loginError.jsp");
+				fail(request, response, "Gmail or password is incorrect.");
 				return;
 			}
 			
@@ -52,7 +58,7 @@ public class LoginServlet extends HttpServlet {
 				return;
 			}
 			else {
-				response.sendRedirect("loginError.jsp");
+				fail(request, response, "Gmail or password is incorrect.");
 				return;
 			}
 			
@@ -66,7 +72,7 @@ public class LoginServlet extends HttpServlet {
 				return;
 			}
 			else {
-				response.sendRedirect("loginError.jsp");
+				fail(request, response, "Gmail or password is incorrect.");
 				return;
 			}
 		
@@ -78,5 +84,10 @@ public class LoginServlet extends HttpServlet {
 
         
     }
+	private void fail(HttpServletRequest request, HttpServletResponse response, String msg)
+	        throws IOException {
+	    request.getSession().setAttribute("loginError", msg);
+	    response.sendRedirect("login.jsp");
+	}
 
 }

@@ -1,6 +1,7 @@
 <%@ page language="java" contentType="text/html; charset=UTF-8"
     pageEncoding="UTF-8"%>
 <%@ page import="java.util.List, com.college.dao.BusDao, com.college.model.Bus" %>
+<%@ page import="com.college.model.Student" %>
 <!DOCTYPE html>
 <html>
 <head>
@@ -22,7 +23,9 @@
 </div>
 
 <%
-    List<Bus> buses = new BusDao().getAllBusIds();
+Student s = (Student) session.getAttribute("student");
+String route_id = s.getRoute_id();
+List<Bus> buses = new BusDao().getAllBusIdsForThisStudent(route_id);
 %>
 
 <form class="form-card narrow" action="feedbackInfo" method="post">
@@ -53,6 +56,22 @@
 
     <button type="submit">Submit Feedback</button>
 </form>
+
+<%
+    String stuFeeErr = (String) session.getAttribute("StudentFeedbackError");
+    session.removeAttribute("StudentFeedbackError");
+%>
+
+<% if (stuFeeErr != null) { %>
+<div class="overlay">
+    <div class="error-box">
+        <div class="icon">⚠️</div>
+        <p><%= stuFeeErr %></p>
+        <a href="student.jsp">Ok</a>
+    </div>
+</div>
+<% } %>
+
 
 </body>
 </html>
