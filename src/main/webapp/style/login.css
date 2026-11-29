@@ -1,0 +1,90 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1e3a8a, #2563eb 60%, #60a5fa);
+}
+
+.brand {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 22px;
+}
+.brand .icon { font-size: 44px; }
+.brand h1 { font-size: 28px; letter-spacing: .5px; }
+.brand p  { font-size: 14px; opacity: .85; margin-top: 4px; }
+
+.login-card {
+    width: 100%;
+    max-width: 380px;
+    background: #fff;
+    padding: 30px 28px;
+    border-radius: 14px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .25);
+}
+.login-card h2 {
+    font-size: 20px;
+    color: #1e293b;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.login-card label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #475569;
+    margin: 14px 0 6px;
+}
+
+.login-card input,
+.login-card select {
+    width: 100%;
+    padding: 11px 12px;
+    font-size: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #f8fafc;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+.login-card input:focus,
+.login-card select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, .2);
+    background: #fff;
+}
+
+.login-card button {
+    width: 100%;
+    margin-top: 22px;
+    padding: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    background: #2563eb;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .2s, transform .1s;
+}
+.login-card button:hover  { background: #1d4ed8; }
+.login-card button:active { transform: scale(.98); }
+
+.register-text {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: #64748b;
+}
+.register-text a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+.register-text a:hover { text-decoration: underline; }

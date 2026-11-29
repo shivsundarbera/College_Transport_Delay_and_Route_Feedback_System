@@ -1,0 +1,15 @@
+# compiled / build output
+bin/
+build/
+target/
+*.class
+
+# Eclipse and IDE local files
+.settings/
+.metadata/
+.idea/
+
+# logs, OS files
+*.log
+.DS_Store
+Thumbs.db
