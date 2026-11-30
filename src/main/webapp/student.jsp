@@ -2,13 +2,14 @@
     pageEncoding="UTF-8"%>
 <%@ page import="java.util.List, com.college.dao.BusDao, com.college.model.Bus" %>
 <%@ page import="com.college.model.Student" %>
+<%@ page import="java.util.List, com.college.dao.BusDao, com.college.model.Bus, com.college.model.Feedback" %>
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Give Feedback</title>
-<link rel="stylesheet" href="style/form.css">
+<link rel="stylesheet" href="style/form.css?v=3">
 </head>
 <body class="has-topbar">
 
@@ -58,20 +59,65 @@ List<Bus> buses = new BusDao().getAllBusIdsForThisStudent(route_id);
 </form>
 
 <%
-    String stuFeeErr = (String) session.getAttribute("StudentFeedbackError");
+    String stuFeeErr     = (String) session.getAttribute("StudentFeedbackError");
+    String stuFeeConfirm = (String) session.getAttribute("StudentFeedbackConfirm");
+    String stuFeeMsg     = (String) session.getAttribute("StudentFeedbackMessage");
+
     session.removeAttribute("StudentFeedbackError");
+    session.removeAttribute("StudentFeedbackConfirm");
+    session.removeAttribute("StudentFeedbackMessage");
 %>
 
+<%-- 1) different bus today: message + Delete button --%>
 <% if (stuFeeErr != null) { %>
 <div class="overlay">
     <div class="error-box">
         <div class="icon">⚠️</div>
         <p><%= stuFeeErr %></p>
-        <a href="student.jsp">Ok</a>
+        <form action="feedbackDelete" method="post" class="box-form">
+            <button type="submit" class="btn-danger">Delete old feedback</button>
+        </form>
+        <a href="student.jsp" class="btn-secondary">Cancel</a>
     </div>
 </div>
 <% } %>
 
+<%
+    Feedback oldFb = (Feedback) session.getAttribute("oldFeedback");
+%>
+
+
+
+<%-- 2) same bus today: Yes / No --%>
+<% if (stuFeeConfirm != null) { %>
+<div class="overlay">
+    <div class="error-box">
+        <div class="icon">❓</div>
+        <p><%= stuFeeConfirm %></p>
+        <% if (oldFb != null) { %>
+        <div class="old-fb">
+            <strong>Your Old message:</strong>
+            <div class="old-text"><%= oldFb.getComment() %></div>
+        </div>
+        <% } %>
+        <form action="feedbackUpdate" method="post" class="box-form">
+            <button type="submit" name="answer" value="yes" class="btn-yes">Yes, change it</button>
+            <button type="submit" name="answer" value="no" class="btn-no">No, keep old</button>
+        </form>
+    </div>
+</div>
+<% } %>
+
+<%-- 3) success message --%>
+<% if (stuFeeMsg != null) { %>
+<div class="overlay">
+    <div class="error-box success-box">
+        <div class="icon">✅</div>
+        <p><%= stuFeeMsg %></p>
+        <a href="student.jsp">Ok</a>
+    </div>
+</div>
+<% } %>
 
 </body>
 </html>

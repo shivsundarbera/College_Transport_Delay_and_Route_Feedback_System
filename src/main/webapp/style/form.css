@@ -183,3 +183,49 @@ body.has-topbar { padding-top: 80px; }
     border-radius: 8px;
     text-decoration: none;
 }
+.overlay .error-box .box-form button {
+    flex: 1;
+    padding: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.overlay .error-box .btn-danger { background: #dc2626; }
+.overlay .error-box .btn-yes    { background: #16a34a; }
+.overlay .error-box .btn-no     { background: #64748b; }
+.error-box .box-form {
+    margin: 0 0 10px;
+    display: flex;
+    gap: 10px;
+}
+
+.error-box a.btn-secondary {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.error-box.success-box { border-top-color: #16a34a; }
+.error-box.success-box p { color: #166534; }
+.error-box.success-box a { background: #16a34a; }
+.error-box button {
+    padding: 10px 22px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background: #dc2626;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+.error-box .btn-yes { background: #16a34a; }
+.error-box .btn-no  { background: #64748b; }
+
+.error-box .box-form {
+    margin: 0 0 10px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}

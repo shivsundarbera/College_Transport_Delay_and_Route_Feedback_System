@@ -10,6 +10,7 @@ import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 
 import com.college.dao.FeedbackDao;
+import com.college.dao.SaveResult;
 import com.college.dao.StudentDao;
 import com.college.model.Feedback;
 import com.college.model.Student;
@@ -35,23 +36,33 @@ public class StudentFeedbackServlet extends HttpServlet {
 		
 		
 		FeedbackDao feedbackDao = new FeedbackDao();
-		if(feedbackDao.addStudent(feedback)) {
-			
-			response.sendRedirect("student.jsp");
-			return;
-			
-		}
-		else {
-			fail(request, response, "Toady you already give one feedback with anothe bus number you can give another feedbck tommorow");
-			return;
+		SaveResult result = feedbackDao.saveFeedback(feedback);
+
+		// 3. react to the result  ← the switch
+		switch (result) {
+
+			case INSERTED:
+				session.setAttribute("StudentFeedbackMessage", "Feedback submitted.");
+				break;
+
+			case SAME_BUS:
+				session.setAttribute("oldFeedback", feedbackDao.getsTodaysFeedback(feedback.getStudent_id()));
+				session.setAttribute("pendingFeedback", feedback);
+				session.setAttribute("StudentFeedbackConfirm",
+					"You already gave feedback for this bus today. Do you want to change it?");
+				break;
+
+			case OTHER_BUS:
+				Feedback old = feedbackDao.getsTodaysFeedback(feedback.getStudent_id());
+				session.setAttribute("oldFeedback", old);
+				session.setAttribute("StudentFeedbackError",
+					"You already gave feedback today for bus " + old.getBus_id()
+					+ ". Delete it if you want to give feedback for another bus.");
+				break;
 		}
 
-        
-    }
-	private void fail(HttpServletRequest request, HttpServletResponse response, String msg)
-	        throws IOException {
-	    request.getSession().setAttribute("StudentFeedbackError", msg);
-	    response.sendRedirect("student.jsp");
+		// 4. one redirect at the end
+		response.sendRedirect("student.jsp");
 	}
 
 
